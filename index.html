@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Style Bible — Bright Winter × Bright Spring</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Winter palette */
+  --w-black: #080810;
+  --w-white: #F5F3FF;
+  --w-red: #CC001A;
+  --w-fuchsia: #E0006A;
+  --w-cobalt: #0030CC;
+  --w-emerald: #006B45;
+  --w-berry: #650048;
+  --w-royal: #1535B0;
+  --w-navy: #0B1840;
+  --w-charcoal: #252530;
+
+  /* Spring palette */
+  --s-coral: #FF5733;
+  --s-hotpink: #FF4D8F;
+  --s-turquoise: #00C2C7;
+  --s-aqua: #00B4D8;
+  --s-tomato: #E8320A;
+  --s-green: #3DBF5F;
+  --s-camel: #C8963E;
+  --s-ivory: #FFF8EE;
+  --s-denim: #6BA3C8;
+
+  /* UI */
+  --bg: #07070F;
+  --surface: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.08);
+  --text: #EEECf8;
+  --muted: rgba(238,236,248,0.45);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(7,7,15,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  background: linear-gradient(90deg, var(--w-fuchsia), var(--s-coral));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--text); }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 100px 24px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 60%, rgba(224,0,106,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 40%, rgba(0,48,204,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 80%, rgba(255,87,51,0.08) 0%, transparent 60%);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.season-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50px;
+  padding: 8px 20px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 36px;
+  position: relative;
+  z-index: 1;
+}
+
+.dot { width: 6px; height: 6px; border-radius: 50%; }
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(52px, 11vw, 120px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 .line1 {
+  display: block;
+  background: linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.7) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero h1 .line2 {
+  display: block;
+  background: linear-gradient(135deg, var(--w-fuchsia), var(--s-coral), var(--s-hotpink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero h1 .line3 {
+  display: block;
+  font-style: italic;
+  font-size: 0.6em;
+  background: linear-gradient(135deg, rgba(255,255,255,0.5), rgba(255,255,255,0.3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-top: 8px;
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 500px;
+  margin: 28px auto 0;
+  position: relative;
+  z-index: 1;
+}
+
+.palette-bar {
+  display: flex;
+  width: 100%;
+  height: 5px;
+}
+
+.palette-bar div { flex: 1; }
+
+/* ─── LAYOUT ─── */
+.container {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+section {
+  padding: 90px 0;
+}
+
+.section-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 500;
+  line-height: 1.05;
+  margin-bottom: 48px;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+}
+
+/* ─── WHAT IS COLOR ANALYSIS ─── */
+.explainer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+@media (max-width: 700px) { .explainer-grid { grid-template-columns: 1fr; } }
+
+.explainer-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px;
+}
+
+.explainer-card .icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.explainer-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.explainer-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.seasons-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 600px) { .seasons-row { grid-template-columns: repeat(2, 1fr); } }
+
+.season-pill {
+  border-radius: 10px;
+  padding: 20px 16px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+.season-pill .s-icon { font-size: 24px; margin-bottom: 8px; }
+.season-pill .s-name { font-size: 13px; font-weight: 600; }
+.season-pill .s-desc { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+.bright-note {
+  background: linear-gradient(135deg, rgba(224,0,106,0.07), rgba(255,87,51,0.07));
+  border: 1px solid rgba(224,0,106,0.2);
+  border-radius: 12px;
+  padding: 28px 32px;
+}
+
+.bright-note h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.bright-note p { color: var(--muted); font-size: 14px; }
+
+/* ─── TWO SEASONS ─── */
+.two-seasons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+@media (max-width: 700px) { .two-seasons { grid-template-columns: 1fr; } }
+
+.season-card {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.season-card-header {
+  padding: 32px 28px 24px;
+  position: relative;
+}
+
+.season-card-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.season-card-header .tagline {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+.season-card-header .feeling {
+  margin-top: 14px;
+  font-size: 13px;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.winter-card .season-card-header {
+  background: linear-gradient(135deg, rgba(11,24,64,0.9), rgba(37,37,48,0.9));
+}
+
+.spring-card .season-card-header {
+  background: linear-gradient(135deg, rgba(255,87,51,0.15), rgba(255,77,143,0.15));
+}
+
+.season-card-body { padding: 24px 28px; background: var(--surface); }
+
+.mini-palette { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+
+.mini-swatch {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.1);
+  cursor: default;
+  transition: transform 0.2s;
+  position: relative;
+}
+
+.mini-swatch:hover { transform: scale(1.2); }
+
+.season-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+
+.season-list li {
+  font-size: 13px;
+  color: var(--muted);
+  padding-left: 18px;
+  position: relative;
+}
+
+.season-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  font-size: 11px;
+}
+
+.season-list li strong { color: var(--text); font-weight: 500; }
+
+/* ─── FULL PALETTE ─── */
+.palette-section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.p-swatch {
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: default;
+  transition: transform 0.25s;
+}
+
+.p-swatch:hover { transform: translateY(-5px); }
+
+.p-color { height: 80px; }
+
+.p-info {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-top: none;
+  padding: 10px;
+}
+
+.p-name { font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.p-season { font-size: 9px; color: var(--muted); margin-top: 2px; }
+
+.overlap-banner {
+  background: linear-gradient(135deg, rgba(224,0,106,0.07), rgba(0,194,199,0.07));
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+
+.overlap-banner h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.overlap-dots { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.o-dot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 5px 12px 5px 5px;
+  font-size: 12px;
+}
+
+.o-dot-color { width: 18px; height: 18px; border-radius: 50%; }
+
+/* AVOID */
+.avoid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.avoid-swatch {
+  border-radius: 8px;
+  overflow: hidden;
+  opacity: 0.6;
+  position: relative;
+}
+
+.avoid-color { height: 60px; position: relative; }
+
+.avoid-color::after {
+  content: '✕';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: rgba(255,255,255,0.6);
+  background: rgba(0,0,0,0.35);
+}
+
+.avoid-info {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-top: none;
+  padding: 8px 10px;
+  font-size: 10px;
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* ─── OUTFIT FORMULAS ─── */
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.formula-card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: transform 0.25s;
+}
+
+.formula-card:hover { transform: translateY(-4px); }
+
+.formula-colors {
+  display: flex;
+  height: 100px;
+}
+
+.formula-colors div { flex: 1; }
+
+.formula-body {
+  background: var(--surface);
+  padding: 16px 18px;
+}
+
+.formula-label { font-size: 13px; font-weight: 600; }
+.formula-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.formula-tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.tag-w { border-color: rgba(0,48,204,0.4); color: rgba(150,170,255,0.8); }
+.tag-s { border-color: rgba(255,87,51,0.4); color: rgba(255,170,100,0.8); }
+.tag-b { border-color: rgba(224,0,106,0.4); color: rgba(255,130,180,0.8); }
+
+/* Fabric section */
+.fabric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 600px) { .fabric-grid { grid-template-columns: 1fr 1fr; } }
+
+.fabric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.fabric-card .f-icon { font-size: 22px; margin-bottom: 10px; }
+.fabric-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.fabric-card p { font-size: 12px; color: var(--muted); }
+
+/* ─── MAKEUP ─── */
+.makeup-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 700px) { .makeup-grid { grid-template-columns: 1fr; } }
+
+.makeup-col h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.lip-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+
+.l-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.l-circle {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.12);
+  cursor: default;
+  transition: transform 0.2s;
+}
+
+.l-circle:hover { transform: scale(1.15); }
+.l-name { font-size: 9px; color: var(--muted); text-align: center; max-width: 42px; }
+
+.makeup-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+.makeup-list li {
+  font-size: 13px;
+  color: var(--muted);
+  padding-left: 22px;
+  position: relative;
+}
+
+.makeup-list li::before {
+  position: absolute;
+  left: 0;
+}
+
+.makeup-list li.yes::before { content: '✓'; color: rgba(100,220,150,0.7); }
+.makeup-list li.no { text-decoration: line-through; opacity: 0.4; }
+.makeup-list li.no::before { content: '✗'; color: rgba(255,100,100,0.7); }
+
+/* ─── JEWELLERY ─── */
+.jewel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.jewel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 16px;
+  text-align: center;
+}
+
+.jewel-orb {
+  width: 52px; height: 52px; border-radius: 50%;
+  margin: 0 auto 14px;
+}
+
+.jewel-name { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.jewel-note { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.jewel-verdict { font-size: 10px; margin-top: 6px; letter-spacing: 0.05em; }
+
+.verdict-yes { color: rgba(100,220,150,0.8); }
+.verdict-no { color: rgba(255,100,100,0.7); text-decoration: line-through; }
+
+/* ─── OCCASION GUIDE ─── */
+.occasion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.occ-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.occ-header {
+  padding: 20px 22px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.occ-icon { font-size: 26px; }
+.occ-title { font-size: 15px; font-weight: 600; }
+.occ-energy { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.occ-body { padding: 0 22px 20px; }
+
+.occ-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+
+.occ-list li {
+  font-size: 12px;
+  color: var(--muted);
+  padding-left: 16px;
+  position: relative;
+}
+
+.occ-list li::before {
+  content: '·';
+  position: absolute;
+  left: 4px;
+  color: var(--muted);
+}
+
+/* ─── SHOPPING ─── */
+.shopping-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 640px) { .shopping-two { grid-template-columns: 1fr; } }
+
+.shop-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.shop-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+
+.shop-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+.shop-list li {
+  font-size: 13px;
+  color: var(--muted);
+  padding-left: 22px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.shop-list li::before {
+  position: absolute;
+  left: 0;
+  font-size: 11px;
+}
+
+.shop-list li.tip::before { content: '💡'; }
+.shop-list li.warn::before { content: '⚠️'; }
+.shop-list li.star::before { content: '★'; color: gold; }
+
+.invest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.invest-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.invest-card .priority {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.priority-high { color: rgba(224,0,106,0.8); }
+.priority-med { color: rgba(255,160,80,0.8); }
+.priority-low { color: var(--muted); }
+
+.invest-card .item { font-size: 14px; font-weight: 500; }
+.invest-card .reason { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+/* ─── Q&A ─── */
+.qa-list { display: flex; flex-direction: column; gap: 2px; }
+
+.qa-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.qa-q {
+  padding: 20px 24px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface);
+  font-weight: 500;
+  font-size: 15px;
+  transition: background 0.2s;
+  user-select: none;
+}
+
+.qa-q:hover { background: rgba(255,255,255,0.05); }
+
+.qa-q .arrow {
+  font-size: 12px;
+  color: var(--muted);
+  transition: transform 0.3s;
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+
+.qa-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+  padding: 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.qa-item.open .qa-q { background: rgba(255,255,255,0.05); }
+.qa-item.open .qa-a { max-height: 400px; padding: 16px 24px 24px; }
+.qa-item.open .arrow { transform: rotate(180deg); }
+
+/* ─── HAIR ─── */
+.hair-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 640px) { .hair-two { grid-template-columns: 1fr; } }
+
+.hair-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.hair-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.hair-swatch-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+.h-swatch {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.1);
+}
+
+/* ─── MANTRA ─── */
+.mantra-wrap {
+  padding: 100px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.mantra-wrap::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224,0,106,0.07) 0%, rgba(255,87,51,0.05) 40%, transparent 70%);
+}
+
+.mantra-wrap blockquote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.35;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.mantra-wrap blockquote strong {
+  font-style: normal;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--w-fuchsia), var(--s-coral));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  text-align: center;
+  padding: 40px 24px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero > * {
+  animation: fadeUp 0.8s ease forwards;
+  opacity: 0;
+}
+
+.hero .season-badge { animation-delay: 0.1s; }
+.hero h1 { animation-delay: 0.25s; }
+.hero .hero-sub { animation-delay: 0.4s; }
+
+/* highlight box */
+.highlight {
+  background: linear-gradient(135deg, rgba(224,0,106,0.07), rgba(0,48,204,0.07));
+  border: 1px solid rgba(224,0,106,0.2);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-top: 32px;
+}
+
+.highlight h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.highlight p { color: var(--muted); font-size: 14px; }
+
+/* accessories */
+.acc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.acc-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px;
+}
+
+.acc-card .acc-icon { font-size: 24px; margin-bottom: 10px; }
+.acc-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.acc-card ul { list-style: none; }
+.acc-card ul li { font-size: 12px; color: var(--muted); padding: 2px 0; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">My Style Bible</div>
+  <ul class="nav-links">
+    <li><a href="#what-is">Color Analysis</a></li>
+    <li><a href="#seasons">My Seasons</a></li>
+    <li><a href="#palette">Palette</a></li>
+    <li><a href="#outfits">Outfits</a></li>
+    <li><a href="#makeup">Makeup</a></li>
+    <li><a href="#shopping">Shopping</a></li>
+    <li><a href="#qa">Q&A</a></li>
+  </ul>
+</nav>
+
+<!-- TOP PALETTE BAR -->
+<div class="palette-bar">
+  <div style="background:#080810"></div>
+  <div style="background:#0030CC"></div>
+  <div style="background:#006B45"></div>
+  <div style="background:#E0006A"></div>
+  <div style="background:#CC001A"></div>
+  <div style="background:#FF5733"></div>
+  <div style="background:#FF4D8F"></div>
+  <div style="background:#00C2C7"></div>
+  <div style="background:#3DBF5F"></div>
+  <div style="background:#F5F3FF"></div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="season-badge">
+    <div class="dot" style="background:#E0006A"></div>
+    Personal Style Guide
+    <div class="dot" style="background:#FF5733"></div>
+  </div>
+
+  <h1>
+    <span class="line1">Bright Winter</span>
+    <span class="line2">× Bright Spring</span>
+    <span class="line3">Your Complete Style Bible</span>
+  </h1>
+
+  <p class="hero-sub">A comprehensive guide to your colors, makeup, jewellery, outfits, and everything in between — built around your unique seasonal identity.</p>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- SECTION 1: WHAT IS COLOR ANALYSIS -->
+<!-- ══════════════════════════════════════ -->
+<section id="what-is">
+  <div class="container">
+    <p class="section-eyebrow">01 — Foundation</p>
+    <h2 class="section-title">What is<br>Color Analysis?</h2>
+
+    <div class="explainer-grid">
+      <div class="explainer-card">
+        <div class="icon">🎨</div>
+        <h3>The concept</h3>
+        <p>Color analysis is a method of identifying which colors — in clothing, makeup, and accessories — harmonize best with your natural coloring: your skin tone, eye color, and hair color. When colors match your natural palette, you look more radiant, awake, and put-together with zero extra effort.</p>
+      </div>
+      <div class="explainer-card">
+        <div class="icon">🔬</div>
+        <h3>How it works</h3>
+        <p>Your coloring is assessed across three axes: <strong>hue</strong> (warm vs cool undertone), <strong>value</strong> (light vs dark overall depth), and <strong>chroma</strong> (muted/soft vs clear/bright). These three qualities map you to a seasonal archetype that defines your best colors.</p>
+      </div>
+      <div class="explainer-card">
+        <div class="icon">🪞</div>
+        <h3>Why it matters</h3>
+        <p>Wearing the right colors means your face gets the attention — not your clothes. The right palette can make your skin glow, your eyes pop, and your features look more defined. Wrong colors can create shadows, ashiness, or make you look tired even in a stunning outfit.</p>
+      </div>
+      <div class="explainer-card">
+        <div class="icon">✨</div>
+        <h3>The 12-season system</h3>
+        <p>The modern system divides the original 4 seasons (Spring, Summer, Autumn, Winter) into 12 sub-seasons based on dominant quality. Your dominant quality is <strong>chroma</strong> — you are high-chroma, meaning clear, vivid, saturated colors are your superpower.</p>
+      </div>
+    </div>
+
+    <div class="seasons-row">
+      <div class="season-pill" style="background:rgba(255,200,100,0.06)">
+        <div class="s-icon">🌸</div>
+        <div class="s-name">Spring</div>
+        <div class="s-desc">Warm, clear, light</div>
+      </div>
+      <div class="season-pill" style="background:rgba(180,200,255,0.06)">
+        <div class="s-icon">☁️</div>
+        <div class="s-name">Summer</div>
+        <div class="s-desc">Cool, soft, light</div>
+      </div>
+      <div class="season-pill" style="background:rgba(180,100,40,0.08)">
+        <div class="s-icon">🍂</div>
+        <div class="s-name">Autumn</div>
+        <div class="s-desc">Warm, muted, deep</div>
+      </div>
+      <div class="season-pill" style="background:rgba(100,100,200,0.08); border-color:rgba(224,0,106,0.3)">
+        <div class="s-icon">❄️</div>
+        <div class="s-name">Winter</div>
+        <div class="s-desc">Cool, clear, deep</div>
+      </div>
+    </div>
+
+    <div class="bright-note">
+      <h3>⚡ Why you're "Bright" — and why that's special</h3>
+      <p>The <strong>Bright</strong> sub-season sits at the intersection of Winter and Spring — borrowing the crisp clarity of Winter and the warm radiance of Spring. Bright types have high contrast between their features and need <strong>high chroma (saturated, vivid)</strong> colors to match their natural intensity. Muted, dusty, or washed-out colors literally disappear on you — your coloring overpowers them. You need colors that can hold their own against your natural vividness.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- SECTION 2: YOUR TWO SEASONS -->
+<!-- ══════════════════════════════════════ -->
+<section id="seasons">
+  <div class="container">
+    <p class="section-eyebrow">02 — Your Identity</p>
+    <h2 class="section-title">Your Two<br>Energies</h2>
+
+    <div class="two-seasons">
+      <!-- WINTER -->
+      <div class="season-card winter-card">
+        <div class="season-card-header">
+          <div style="font-size:11px;letter-spacing:0.2em;opacity:0.6;margin-bottom:6px">❄️ POWER MODE</div>
+          <h3>Bright Winter</h3>
+          <div class="tagline">STRUCTURED · ELEVATED · BOLD</div>
+          <div class="feeling">Polished. Bold. Striking. High contrast.</div>
+        </div>
+        <div class="season-card-body">
+          <div style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Best Neutrals</div>
+          <div class="mini-palette">
+            <div class="mini-swatch" style="background:#080810;border-color:rgba(255,255,255,0.2)" title="Black"></div>
+            <div class="mini-swatch" style="background:#F5F3FF" title="Crisp White"></div>
+            <div class="mini-swatch" style="background:#0B1840" title="Deep Navy"></div>
+            <div class="mini-swatch" style="background:#252530" title="Charcoal"></div>
+          </div>
+          <div style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;margin-top:16px">Power Colors</div>
+          <div class="mini-palette">
+            <div class="mini-swatch" style="background:#CC001A" title="Cherry Red"></div>
+            <div class="mini-swatch" style="background:#E0006A" title="Fuchsia"></div>
+            <div class="mini-swatch" style="background:#006B45" title="Emerald"></div>
+            <div class="mini-swatch" style="background:#0030CC" title="Cobalt"></div>
+            <div class="mini-swatch" style="background:#650048" title="Deep Berry"></div>
+            <div class="mini-swatch" style="background:#1535B0" title="Royal Blue"></div>
+          </div>
+          <div style="margin-top:20px">
+            <div style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Avoid</div>
+            <ul class="season-list">
+              <li>Beige-heavy outfits</li>
+              <li>Rust & burnt orange</li>
+              <li>Olive & army green</li>
+              <li>Dusty or muted anything</li>
+              <li>Cream as your main white</li>
+            </ul>
+          </div>
+          <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)">
+            Best for: <strong style="color:var(--text)">Office · Formal · Evening · Elevated</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPRING -->
+      <div class="season-card spring-card">
+        <div class="season-card-header">
+          <div style="font-size:11px;letter-spacing:0.2em;opacity:0.6;margin-bottom:6px">🌺 GLOW MODE</div>
+          <h3>Bright Spring</h3>
+          <div class="tagline">RADIANT · ENERGETIC · PLAYFUL</div>
+          <div class="feeling">Fresh. Radiant. Energetic. Warm clarity.</div>
+        </div>
+        <div class="season-card-body">
+          <div style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Best Neutrals</div>
+          <div class="mini-palette">
+            <div class="mini-swatch" style="background:#1B4D6E" title="Warm Navy"></div>
+            <div class="mini-swatch" style="background:#C8963E" title="Clear Camel"></div>
+            <div class="mini-swatch" style="background:#FFF8EE" title="Bright Ivory"></div>
+            <div class="mini-swatch" style="background:#6BA3C8" title="Light Warm Denim"></div>
+          </div>
+          <div style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;margin-top:16px">Power Colors</div>
+          <div class="mini-palette">
+            <div class="mini-swatch" style="background:#FF5733" title="Coral"></div>
+            <div class="mini-swatch" style="background:#FF4D8F" title="Warm Hot Pink"></div>
+            <div class="mini-swatch" style="background:#00C2C7" title="Turquoise"></div>
+            <div class="mini-swatch" style="background:#00B4D8" title="Bright Aqua"></div>
+            <div class="mini-swatch" style="background:#E8320A" title="Tomato Red"></div>
+            <div class="mini-swatch" style="background:#3DBF5F" title="Fresh Green"></div>
+          </div>
+          <div style="margin-top:20px">
+            <div style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Avoid</div>
+            <ul class="season-list">
+              <li>Very deep heavy burgundy</li>
+              <li>Dark moody purples</li>
+              <li>Ashy greys</li>
+              <li>Icy pastels</li>
+            </ul>
+          </div>
+          <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)">
+            Best for: <strong style="color:var(--text)">Summer · Vacation · Party · Weekend</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <h4>🔑 The Key Insight: You switch between energies, not palettes</h4>
+      <p>You don't have to choose between Bright Winter and Bright Spring — you <em>use</em> both depending on the occasion, the season, and your mood. Think of Bright Winter as your power armor and Bright Spring as your sunshine mode. Both are authentically you.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- SECTION 3: FULL PALETTE -->
+<!-- ══════════════════════════════════════ -->
+<section id="palette">
+  <div class="container">
+    <p class="section-eyebrow">03 — Colors</p>
+    <h2 class="section-title">Your Full<br>Palette</h2>
+
+    <!-- Overlap colors -->
+    <div class="overlap-banner">
+      <h4>⭐ Overlap Colors — Safe to Buy Any Time</h4>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px">These colors work for BOTH seasons — your safest shopping zone and best investment pieces.</p>
+      <div class="overlap-dots">
+        <div class="o-dot"><div class="o-dot-color" style="background:#CC001A"></div>True Red</div>
+        <div class="o-dot"><div class="o-dot-color" style="background:#E0006A"></div>Vivid Pink/Fuchsia</div>
+        <div class="o-dot"><div class="o-dot-color" style="background:#00A080"></div>Bright Teal</div>
+        <div class="o-dot"><div class="o-dot-color" style="background:#080810;border:1px solid rgba(255,255,255,0.3)"></div>Black</div>
+        <div class="o-dot"><div class="o-dot-color" style="background:#F5F3FF;border:1px solid rgba(255,255,255,0.3)"></div>Bright White</div>
+        <div class="o-dot"><div class="o-dot-color" style="background:#006B45"></div>Rich Green</div>
+      </div>
+    </div>
+
+    <!-- Winter swatches -->
+    <div style="margin:32px 0 14px">
+      <div style="font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(150,170,255,0.7);margin-bottom:16px">❄️ Bright Winter</div>
+      <div class="palette-section-grid">
+        <div class="p-swatch"><div class="p-color" style="background:#080810;border:1px solid rgba(255,255,255,0.1)"></div><div class="p-info"><div class="p-name">Black</div><div class="p-season">Winter</div></div></div>
+        <div class="p-swatch"><div class="p-color" style="background:#F5F3FF"></div><div class="p-info"><div class="p-name">Crisp White</div><div class="p-season">Winter</div></div></div>
+        <div class="p-swatch"><div class="p-color" style="background:#CC001A"></div><div class="p-info"><div class="p-name">Cherry Red</div><div class="p-season">Winter ⭐</div></div></div>
+        <div class="p-swatch"><div class="p-color" style="background:#E0006A"></div><div class="p-info"><div class="p-name">Fuchsia</div><div class="p-season">Winter ⭐</div></div></div>
+        <div class="p-swatch"><div class="p-color" style="background:#0030CC"></div><div class="p-info"><div class="p-name">Cobalt</div><div class="p-season">Winter</div></div></div>
+        <div class="p-swatch"><div class="p-color" style="background:#006B45"></div><div class="p-info"><div class="p-name">Emerald</div><div class="p-season">Winter ⭐</div></div></div>
+        <div class="p-swatch"><div class="p-color" style="background:#650048"></div><div class="p-info"><div class="p-name">Deep Berry</div><div class="p-season">Winter</div></div></div>
+        <div class="p-swatch"><div class="p-color" style="background:#1535B0"></div><div class="p-info"><div class="p-name">Royal Blue</div><div class="p-season">Winter</div></div></div>
+        <div class="p-swatch"><div class="p-color" style="background:#0B1840"></div><div class="p-info"><div class="p-name">Deep Navy</div><div class="p-season">Winter</div></div></div>
+        <div class="p-swatch"><div class="p-color" style="background:#252530"></div><div class="p-info"><div class="p-name">Charcoal</div><div class="p-season">Winter</div></div></div>
+      </div>
+    </div>
+
+    <!-- Spring swatches -->
+    <div style="margin:0 0 32px">
+      <div style="font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,160,100,0.7);margin-bottom:16px">🌺 Bright Spring</div>
+      <div class="palette-section-grid">
+        <div class="p-swatch"><div class="p-color" style="background:#FF5733"></div><div class="p-info"><div class="p-name">Coral</div><div class="p-season">Spring</div></div></div>
+        <div class="p-swatch"><div class="p-color" style="background:#FF4D8F"></div><div class="p-info"><div class="p-name">Warm Hot Pink</div><div class="p-season">Spring</div></div></div>
+        <div class="p-swatch"><div class="p-color" style="background:#00C2C7"></div><div class="p-info"><div class="p-name">Turquoise</div><div class="p-season">Spring</div></div></div>
+        <div class="p-swatch"><div class="p-color" style="background:#00B4D8"></div><div class="p-info"><div class="p-name">Bright Aqua</div><div class="p-season">Spring</div></div></div>
+        <div class="p-swatch"><div class="p-color" style="background:#E8320A"></div><div class="p-info"><div class="p-name">Tomato Red</div><div class="p-season">Spring ⭐</div></div></div>
+        <div class="p-swatch"><div class="p-color" style="background:#3DBF5F"></div><div class="p-info"><div class="p-name">Fresh Green</div><div class="p-season">Spring</div></div></div>
+        <div class="p-swatch"><div class="p-color" style="background:#1B4D6E"></div><div class="p-info"><div class="p-name">Warm Navy</div><div class="p-season">Spring</div></div></div>
+        <div class="p-swatch"><div class="p-color" style="background:#C8963E"></div><div class="p-info"><div class="p-name">Clear Camel</div><div class="p-season">Spring</div></div></div>
+        <div class="p-swatch"><div class="p-color" style="background:#FFF8EE"></div><div class="p-info"><div class="p-name">Bright Ivory</div><div class="p-season">Spring</div></div></div>
+        <div class="p-swatch"><div class="p-color" style="background:#6BA3C8"></div><div class="p-info"><div class="p-name">Light Denim</div><div class="p-season">Spring</div></div></div>
+      </div>
+    </div>
+
+    <!-- Avoid -->
+    <div style="margin-bottom:8px;font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,100,100,0.6)">✕ Always Avoid</div>
+    <div class="avoid-grid">
+      <div class="avoid-swatch"><div class="avoid-color" style="background:#C8963E"></div><div class="avoid-info">Beige / Tan</div></div>
+      <div class="avoid-swatch"><div class="avoid-color" style="background:#B5651D"></div><div class="avoid-info">Rust</div></div>
+      <div class="avoid-swatch"><div class="avoid-color" style="background:#6B7C3A"></div><div class="avoid-info">Olive Green</div></div>
+      <div class="avoid-swatch"><div class="avoid-color" style="background:#E8C99A"></div><div class="avoid-info">Cream (as main)</div></div>
+      <div class="avoid-swatch"><div class="avoid-color" style="background:#8E7B70"></div><div class="avoid-info">Dusty anything</div></div>
+      <div class="avoid-swatch"><div class="avoid-color" style="background:#FF7043"></div><div class="avoid-info">Orange (warm)</div></div>
+      <div class="avoid-swatch"><div class="avoid-color" style="background:#7B5EA7"></div><div class="avoid-info">Moody Purple</div></div>
+      <div class="avoid-swatch"><div class="avoid-color" style="background:#C0A4A4"></div><div class="avoid-info">Ashy Grey</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- SECTION 4: OUTFITS & STYLING -->
+<!-- ══════════════════════════════════════ -->
+<section id="outfits">
+  <div class="container">
+    <p class="section-eyebrow">04 — Styling</p>
+    <h2 class="section-title">Outfit Formulas<br>& Styling</h2>
+
+    <div class="formula-grid">
+      <div class="formula-card">
+        <div class="formula-colors">
+          <div style="background:#080810"></div>
+          <div style="background:#E0006A"></div>
+        </div>
+        <div class="formula-body">
+          <div class="formula-label">Black + Bold Color</div>
+          <div class="formula-sub">Your most powerful combo</div>
+          <span class="formula-tag tag-w">❄️ Winter</span>
+        </div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-colors">
+          <div style="background:#F5F3FF"></div>
+          <div style="background:#0030CC"></div>
+        </div>
+        <div class="formula-body">
+          <div class="formula-label">White + Jewel Tone</div>
+          <div class="formula-sub">Fresh & striking</div>
+          <span class="formula-tag tag-w">❄️ Winter</span>
+        </div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-colors">
+          <div style="background:#0B1840"></div>
+          <div style="background:#CC001A"></div>
+        </div>
+        <div class="formula-body">
+          <div class="formula-label">Navy + Red</div>
+          <div class="formula-sub">Classic power pairing</div>
+          <span class="formula-tag tag-w">❄️ Winter</span>
+        </div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-colors">
+          <div style="background:#FF5733"></div>
+          <div style="background:#00C2C7"></div>
+        </div>
+        <div class="formula-body">
+          <div class="formula-label">Coral + Turquoise</div>
+          <div class="formula-sub">Tropical color block</div>
+          <span class="formula-tag tag-s">🌺 Spring</span>
+        </div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-colors">
+          <div style="background:#FF4D8F"></div>
+          <div style="background:#6BA3C8"></div>
+        </div>
+        <div class="formula-body">
+          <div class="formula-label">Hot Pink + Denim</div>
+          <div class="formula-sub">Casual & radiant</div>
+          <span class="formula-tag tag-s">🌺 Spring</span>
+        </div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-colors">
+          <div style="background:#006B45"></div>
+          <div style="background:#0030CC"></div>
+          <div style="background:#00C2C7"></div>
+        </div>
+        <div class="formula-body">
+          <div class="formula-label">Monochrome Jewels</div>
+          <div class="formula-sub">Tonal but vivid</div>
+          <span class="formula-tag tag-b">✨ Both</span>
+        </div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-colors">
+          <div style="background:#080810"></div>
+          <div style="background:#F5F3FF"></div>
+        </div>
+        <div class="formula-body">
+          <div class="formula-label">Black + White</div>
+          <div class="formula-sub">High contrast classic</div>
+          <span class="formula-tag tag-w">❄️ Winter</span>
+        </div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-colors">
+          <div style="background:#FF5733"></div>
+          <div style="background:#FF4D8F"></div>
+          <div style="background:#E0006A"></div>
+        </div>
+        <div class="formula-body">
+          <div class="formula-label">Pink/Coral Monochrome</div>
+          <div class="formula-sub">Your confirmed fave</div>
+          <span class="formula-tag tag-b">✨ Both</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fabrics -->
+    <div style="margin-bottom:16px">
+      <div class="section-eyebrow" style="margin-bottom:20px">Fabric & Finish Guide</div>
+      <div class="fabric-grid">
+        <div class="fabric-card">
+          <div class="f-icon">✨</div>
+          <h4>Glossy & Satin</h4>
+          <p>Silky, shiny fabrics amplify your natural glow — perfect for Spring energy outfits.</p>
+        </div>
+        <div class="fabric-card">
+          <div class="f-icon">🖤</div>
+          <h4>Matte & Structured</h4>
+          <p>Clean matte fabrics in bold colors reinforce your Winter power energy. Think blazers, tailoring.</p>
+        </div>
+        <div class="fabric-card">
+          <div class="f-icon">🌊</div>
+          <h4>Fluid & Draped</h4>
+          <p>Flowy materials in jewel tones bridge both seasons beautifully — great for evenings.</p>
+        </div>
+        <div class="fabric-card">
+          <div class="f-icon">🌺</div>
+          <h4>Tropical Prints</h4>
+          <p>Bold, vivid prints with your Spring colors are your vacation signature. Go big.</p>
+        </div>
+        <div class="fabric-card">
+          <div class="f-icon">💎</div>
+          <h4>Sequins & Shine</h4>
+          <p>In your palette colors, shimmer and metallics are absolutely your friend for evenings.</p>
+        </div>
+        <div class="fabric-card">
+          <div class="f-icon">🚫</div>
+          <h4>Avoid</h4>
+          <p>Dusty, worn-in, faded, or overly rustic textures. Linen in beige. Raw earth tones.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- SECTION 5: MAKEUP -->
+<!-- ══════════════════════════════════════ -->
+<section id="makeup">
+  <div class="container">
+    <p class="section-eyebrow">05 — Beauty</p>
+    <h2 class="section-title">Makeup</h2>
+
+    <div class="makeup-grid">
+      <!-- LIPS -->
+      <div class="makeup-col">
+        <h3>Lips 💋</h3>
+        <div style="margin-bottom:20px">
+          <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">❄️ Winter Lips</div>
+          <div class="lip-row">
+            <div class="l-swatch"><div class="l-circle" style="background:#CC001A"></div><div class="l-name">True Red</div></div>
+            <div class="l-swatch"><div class="l-circle" style="background:#E0006A"></div><div class="l-name">Fuchsia</div></div>
+            <div class="l-swatch"><div class="l-circle" style="background:#8B1A4A"></div><div class="l-name">Berry</div></div>
+            <div class="l-swatch"><div class="l-circle" style="background:#4A0030"></div><div class="l-name">Deep Plum</div></div>
+          </div>
+        </div>
+        <div style="margin-bottom:20px">
+          <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">🌺 Spring Lips</div>
+          <div class="lip-row">
+            <div class="l-swatch"><div class="l-circle" style="background:#FF5733"></div><div class="l-name">Coral Red</div></div>
+            <div class="l-swatch"><div class="l-circle" style="background:#FF4D8F"></div><div class="l-name">Hot Pink</div></div>
+            <div class="l-swatch"><div class="l-circle" style="background:#FF8FA3"></div><div class="l-name">Vivid Rose</div></div>
+            <div class="l-swatch"><div class="l-circle" style="background:#E8320A"></div><div class="l-name">Tomato</div></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,100,100,0.5);margin-bottom:10px">✕ Always Avoid</div>
+          <div class="lip-row">
+            <div class="l-swatch" style="opacity:0.35"><div class="l-circle" style="background:#C68A6A"></div><div class="l-name">Nude</div></div>
+            <div class="l-swatch" style="opacity:0.35"><div class="l-circle" style="background:#E8A87C"></div><div class="l-name">Peach</div></div>
+            <div class="l-swatch" style="opacity:0.35"><div class="l-circle" style="background:#A0522D"></div><div class="l-name">Brown</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EYES -->
+      <div class="makeup-col">
+        <h3>Eyes 👁</h3>
+        <div style="margin-bottom:16px">
+          <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">❄️ Winter Eyes</div>
+          <ul class="makeup-list">
+            <li class="yes">Bold black liner — graphic & precise</li>
+            <li class="yes">Deep emerald & sapphire shadows</li>
+            <li class="yes">Silver & icy highlight</li>
+            <li class="yes">Violet & amethyst for drama</li>
+          </ul>
+        </div>
+        <div style="margin-bottom:16px">
+          <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">🌺 Spring Eyes</div>
+          <ul class="makeup-list">
+            <li class="yes">Bright teal liner for a pop</li>
+            <li class="yes">Coral & warm gold shimmer</li>
+            <li class="yes">Aqua & turquoise accents</li>
+            <li class="yes">Glossy lids for summer looks</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,100,100,0.5);margin-bottom:10px">✕ Avoid</div>
+          <ul class="makeup-list">
+            <li class="no">Warm browns & copper tones</li>
+            <li class="no">Orange-based bronzer on lids</li>
+            <li class="no">Dusty mauve shadows</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- COMPLEXION -->
+      <div class="makeup-col">
+        <h3>Complexion ✨</h3>
+        <div style="margin-bottom:16px">
+          <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Foundation & Base</div>
+          <ul class="makeup-list">
+            <li class="yes">Neutral to cool undertone formulas</li>
+            <li class="yes">Luminous / glowy finish (both seasons)</li>
+            <li class="yes">Avoid too yellow or orange bases</li>
+          </ul>
+        </div>
+        <div style="margin-bottom:16px">
+          <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Blush</div>
+          <ul class="makeup-list">
+            <li class="yes">Cool berry & raspberry (Winter)</li>
+            <li class="yes">Coral & warm pink (Spring)</li>
+            <li class="yes">Blue-toned rose (both)</li>
+            <li class="no">Peach, bronze, or warm blush</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Highlight</div>
+          <ul class="makeup-list">
+            <li class="yes">Silver & icy highlighter (Winter)</li>
+            <li class="yes">Gold shimmer highlight (Spring)</li>
+            <li class="no">Bronze or warm terracotta glow</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- SECTION 6: HAIR -->
+<!-- ══════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <p class="section-eyebrow">06 — Hair</p>
+    <h2 class="section-title">Hair Color<br>Guidance</h2>
+
+    <div class="hair-two">
+      <div class="hair-card">
+        <h3>✅ Colors That Enhance You</h3>
+        <div class="hair-swatch-row">
+          <div class="h-swatch" style="background:#1a0a00" title="Blue-Black"></div>
+          <div class="h-swatch" style="background:#3d1c02" title="Rich Dark Brown"></div>
+          <div class="h-swatch" style="background:#6B3A2A" title="Chestnut"></div>
+          <div class="h-swatch" style="background:#8B0000" title="Deep Burgundy"></div>
+          <div class="h-swatch" style="background:#C8963E" title="Warm Honey (highlights only)"></div>
+        </div>
+        <ul class="season-list" style="margin-top:4px">
+          <li><strong>Blue-black</strong> — dramatically enhances your contrast (Winter)</li>
+          <li><strong>Rich dark brown</strong> — deep, glossy, never muted</li>
+          <li><strong>Burgundy or deep red</strong> — bold and on-palette</li>
+          <li><strong>Chestnut with warm highlights</strong> — Spring energy</li>
+          <li><strong>Honey balayage</strong> — works in bright, clear tones (Spring)</li>
+        </ul>
+      </div>
+      <div class="hair-card">
+        <h3>❌ Colors to Avoid</h3>
+        <div class="hair-swatch-row">
+          <div class="h-swatch" style="background:#B8860B;opacity:0.5" title="Warm Brassy Blonde"></div>
+          <div class="h-swatch" style="background:#8B7355;opacity:0.5" title="Ashy Muted Brown"></div>
+          <div class="h-swatch" style="background:#D2691E;opacity:0.5" title="Orange/Copper"></div>
+          <div class="h-swatch" style="background:#C4A882;opacity:0.5" title="Beige Blonde"></div>
+        </div>
+        <ul class="season-list" style="margin-top:4px">
+          <li><strong>Brassy or warm blonde</strong> — clashes with your cool clarity</li>
+          <li><strong>Ashy muted brown</strong> — dulls your natural radiance</li>
+          <li><strong>Orange or copper tones</strong> — too warm, creates ashiness</li>
+          <li><strong>Beige or sandy blonde</strong> — too soft for your intensity</li>
+          <li><strong>Faded, muted, dusty tones</strong> — never for Bright types</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- SECTION 7: JEWELLERY & ACCESSORIES -->
+<!-- ══════════════════════════════════════ -->
+<section id="jewellery">
+  <div class="container">
+    <p class="section-eyebrow">07 — Accessories</p>
+    <h2 class="section-title">Jewellery &<br>Accessories</h2>
+
+    <div style="font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);margin-bottom:20px">Metals</div>
+    <div class="jewel-grid">
+      <div class="jewel-card">
+        <div class="jewel-orb" style="background:linear-gradient(135deg,#e8e8ec,#b0b0b8,#f0f0f4,#c0c0c8)"></div>
+        <div class="jewel-name">Silver</div>
+        <div class="jewel-note">Cool & crisp</div>
+        <div class="jewel-verdict verdict-yes">✓ Winter best</div>
+      </div>
+      <div class="jewel-card">
+        <div class="jewel-orb" style="background:linear-gradient(135deg,#f0ece0,#d4cdb8,#fffdf5,#c8c0a8)"></div>
+        <div class="jewel-name">White Gold</div>
+        <div class="jewel-note">Elevated & cool</div>
+        <div class="jewel-verdict verdict-yes">✓ Both seasons</div>
+      </div>
+      <div class="jewel-card">
+        <div class="jewel-orb" style="background:linear-gradient(135deg,#FFD700,#DAA520,#FFF176,#B8860B)"></div>
+        <div class="jewel-name">Bright Gold</div>
+        <div class="jewel-note">Shiny finish only</div>
+        <div class="jewel-verdict verdict-yes">✓ Spring best</div>
+      </div>
+      <div class="jewel-card">
+        <div class="jewel-orb" style="background:linear-gradient(135deg,#e8e8ec,#c8c8d0,#f4f4f8,#b0b0bc)"></div>
+        <div class="jewel-name">Platinum</div>
+        <div class="jewel-note">Luxurious cool</div>
+        <div class="jewel-verdict verdict-yes">✓ Winter best</div>
+      </div>
+      <div class="jewel-card">
+        <div class="jewel-orb" style="background:linear-gradient(135deg,#c8a0a0,#a05060,#d4b0a8,#904050)"></div>
+        <div class="jewel-name">Rose Gold</div>
+        <div class="jewel-note">Warm & muted</div>
+        <div class="jewel-verdict verdict-no">✗ Avoid</div>
+      </div>
+      <div class="jewel-card">
+        <div class="jewel-orb" style="background:linear-gradient(135deg,#c89840,#a07020,#e0b050,#806010)"></div>
+        <div class="jewel-name">Antique Gold</div>
+        <div class="jewel-note">Matte & warm</div>
+        <div class="jewel-verdict verdict-no">✗ Avoid</div>
+      </div>
+    </div>
+
+    <div style="font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);margin:32px 0 20px">Stones & Gems</div>
+    <div class="jewel-grid">
+      <div class="jewel-card">
+        <div class="jewel-orb" style="background:linear-gradient(135deg,#f5f5ff,#d0d0e8,#fff,#b8b8d4)"></div>
+        <div class="jewel-name">Diamonds</div>
+        <div class="jewel-note">Made for you</div>
+        <div class="jewel-verdict verdict-yes">✓ Perfect</div>
+      </div>
+      <div class="jewel-card">
+        <div class="jewel-orb" style="background:linear-gradient(135deg,#CC001A,#8B0000,#FF1744,#B71C1C)"></div>
+        <div class="jewel-name">Rubies</div>
+        <div class="jewel-note">Bold & vivid</div>
+        <div class="jewel-verdict verdict-yes">✓ Perfect</div>
+      </div>
+      <div class="jewel-card">
+        <div class="jewel-orb" style="background:linear-gradient(135deg,#0040CC,#002080,#4060FF,#001060)"></div>
+        <div class="jewel-name">Sapphires</div>
+        <div class="jewel-note">Cool depth</div>
+        <div class="jewel-verdict verdict-yes">✓ Perfect</div>
+      </div>
+      <div class="jewel-card">
+        <div class="jewel-orb" style="background:linear-gradient(135deg,#00A060,#006040,#00D080,#004030)"></div>
+        <div class="jewel-name">Emeralds</div>
+        <div class="jewel-note">Vivid & rich</div>
+        <div class="jewel-verdict verdict-yes">✓ Perfect</div>
+      </div>
+      <div class="jewel-card">
+        <div class="jewel-orb" style="background:linear-gradient(135deg,#00B4D8,#006080,#40D0FF,#004060)"></div>
+        <div class="jewel-name">Aquamarine</div>
+        <div class="jewel-note">Bright & clear</div>
+        <div class="jewel-verdict verdict-yes">✓ Spring love</div>
+      </div>
+      <div class="jewel-card">
+        <div class="jewel-orb" style="background:linear-gradient(135deg,#ffffff,#e0e0e0,#fff,#c0c0c0)"></div>
+        <div class="jewel-name">White Pearl</div>
+        <div class="jewel-note">Cool lustre</div>
+        <div class="jewel-verdict verdict-yes">✓ Winter</div>
+      </div>
+    </div>
+
+    <div style="margin-top:36px">
+      <div style="font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);margin-bottom:20px">Other Accessories</div>
+      <div class="acc-grid">
+        <div class="acc-card">
+          <div class="acc-icon">👜</div>
+          <h4>Bags</h4>
+          <ul>
+            <li>Black — timeless Winter staple</li>
+            <li>Deep red or cobalt for a statement</li>
+            <li>Bright white for Spring/Summer</li>
+            <li>Coral or turquoise for fun</li>
+          </ul>
+        </div>
+        <div class="acc-card">
+          <div class="acc-icon">👠</div>
+          <h4>Shoes</h4>
+          <ul>
+            <li>Black — your universal base</li>
+            <li>Bright white sneakers</li>
+            <li>Red heel — statement piece</li>
+            <li>Clear/lucite for Spring looks</li>
+          </ul>
+        </div>
+        <div class="acc-card">
+          <div class="acc-icon">🕶️</div>
+          <h4>Sunglasses</h4>
+          <ul>
+            <li>Black frames — chic Winter</li>
+            <li>Tortoise — only bright clear tones</li>
+            <li>Bold colored frames in your palette</li>
+            <li>Silver or white frame for Spring</li>
+          </ul>
+        </div>
+        <div class="acc-card">
+          <div class="acc-icon">🧣</div>
+          <h4>Scarves & Wraps</h4>
+          <ul>
+            <li>Fuchsia or red — as confirmed ✓</li>
+            <li>Cobalt or emerald silk</li>
+            <li>Bright tropical prints</li>
+            <li>Avoid beige or dusty tones</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- SECTION 8: OCCASION GUIDE -->
+<!-- ══════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <p class="section-eyebrow">08 — Occasions</p>
+    <h2 class="section-title">Dress for the<br>Occasion</h2>
+
+    <div class="occasion-grid">
+      <div class="occ-card">
+        <div class="occ-header" style="border-bottom:1px solid var(--border)">
+          <div class="occ-icon">💼</div>
+          <div>
+            <div class="occ-title">Office / Work</div>
+            <div class="occ-energy">❄️ Bright Winter energy</div>
+          </div>
+        </div>
+        <div class="occ-body" style="padding-top:16px">
+          <ul class="occ-list">
+            <li>Black tailored blazer + cobalt or emerald top</li>
+            <li>Crisp white shirt + deep navy trousers</li>
+            <li>Cherry red dress + black accessories</li>
+            <li>Monochrome jewel tone suit</li>
+            <li>Gold or silver jewellery only</li>
+          </ul>
+        </div>
+      </div>
+      <div class="occ-card">
+        <div class="occ-header" style="border-bottom:1px solid var(--border)">
+          <div class="occ-icon">🌙</div>
+          <div>
+            <div class="occ-title">Evening / Formal</div>
+            <div class="occ-energy">❄️ Bright Winter energy</div>
+          </div>
+        </div>
+        <div class="occ-body" style="padding-top:16px">
+          <ul class="occ-list">
+            <li>Deep berry or fuchsia gown</li>
+            <li>Black + one bold jewel accessory</li>
+            <li>Sequins in cobalt, emerald or red</li>
+            <li>Bold red lip as the statement</li>
+            <li>Silver or bright gold jewellery</li>
+          </ul>
+        </div>
+      </div>
+      <div class="occ-card">
+        <div class="occ-header" style="border-bottom:1px solid var(--border)">
+          <div class="occ-icon">🌺</div>
+          <div>
+            <div class="occ-title">Summer / Vacation</div>
+            <div class="occ-energy">🌺 Bright Spring energy</div>
+          </div>
+        </div>
+        <div class="occ-body" style="padding-top:16px">
+          <ul class="occ-list">
+            <li>Tropical print in coral + turquoise</li>
+            <li>Bright aqua or hot pink sundress</li>
+            <li>Light warm denim + bright top</li>
+            <li>Glossy fabrics + gold accessories</li>
+            <li>Coral or vivid pink lip</li>
+          </ul>
+        </div>
+      </div>
+      <div class="occ-card">
+        <div class="occ-header" style="border-bottom:1px solid var(--border)">
+          <div class="occ-icon">🎉</div>
+          <div>
+            <div class="occ-title">Party / Going Out</div>
+            <div class="occ-energy">✨ Both energies</div>
+          </div>
+        </div>
+        <div class="occ-body" style="padding-top:16px">
+          <ul class="occ-list">
+            <li>Fuchsia — always the right choice</li>
+            <li>Bold color-block in your palette</li>
+            <li>Shimmer or sequin top + black</li>
+            <li>Statement lip in true red or berry</li>
+            <li>Stack gold or silver jewellery</li>
+          </ul>
+        </div>
+      </div>
+      <div class="occ-card">
+        <div class="occ-header" style="border-bottom:1px solid var(--border)">
+          <div class="occ-icon">☀️</div>
+          <div>
+            <div class="occ-title">Casual / Weekend</div>
+            <div class="occ-energy">🌺 Bright Spring energy</div>
+          </div>
+        </div>
+        <div class="occ-body" style="padding-top:16px">
+          <ul class="occ-list">
+            <li>Bright white tee + light denim</li>
+            <li>Coral or hot pink casual top</li>
+            <li>Turquoise accessories pop</li>
+            <li>Vivid sneakers in your palette</li>
+            <li>Fresh green or aqua for fun</li>
+          </ul>
+        </div>
+      </div>
+      <div class="occ-card">
+        <div class="occ-header" style="border-bottom:1px solid var(--border)">
+          <div class="occ-icon">💍</div>
+          <div>
+            <div class="occ-title">Special Occasions</div>
+            <div class="occ-energy">❄️ Bright Winter energy</div>
+          </div>
+        </div>
+        <div class="occ-body" style="padding-top:16px">
+          <ul class="occ-list">
+            <li>Go bold — this is not the day for beige</li>
+            <li>Rich jewel tones always photograph well</li>
+            <li>True red or fuchsia for max impact</li>
+            <li>High contrast = high impact on camera</li>
+            <li>Statement jewellery — diamonds or rubies</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- SECTION 9: SHOPPING GUIDE -->
+<!-- ══════════════════════════════════════ -->
+<section id="shopping">
+  <div class="container">
+    <p class="section-eyebrow">09 — Shopping</p>
+    <h2 class="section-title">Shopping<br>Smart</h2>
+
+    <div class="shopping-two">
+      <div class="shop-card">
+        <h3>✅ Shopping Tips</h3>
+        <ul class="shop-list">
+          <li class="tip">Always hold a garment near your face in natural light — ashiness or glow tells you instantly</li>
+          <li class="tip">If a color is vivid and you're drawn to it, trust that instinct — your eye knows</li>
+          <li class="tip">In shops with bad lighting, use your phone camera for a more accurate color read</li>
+          <li class="tip">Ask yourself: is this muted or bright? If it's muted, skip it regardless of how trendy it is</li>
+          <li class="star">Prioritize overlap colors (red, fuchsia, emerald, teal, bright white, black) for versatility</li>
+          <li class="tip">Neutrals should always be black, navy, charcoal or crisp white — never beige or cream</li>
+        </ul>
+      </div>
+      <div class="shop-card">
+        <h3>⚠️ Red Flags While Shopping</h3>
+        <ul class="shop-list">
+          <li class="warn">Anything described as "dusty," "muted," "vintage wash," or "earth tone"</li>
+          <li class="warn">Beige, camel, or tan as a main piece (accessories okay in very clear camel)</li>
+          <li class="warn">Olive, army, or khaki green — this is not your green</li>
+          <li class="warn">Rust, burnt orange, or terracotta — no matter how trendy</li>
+          <li class="warn">Cream or off-white as your main white — always choose bright/pure white</li>
+          <li class="warn">Anything that makes your skin look grey or ashy near your face</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-bottom:20px;font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted)">Investment Priority List</div>
+    <div class="invest-grid">
+      <div class="invest-card">
+        <div class="priority priority-high">🔴 High Priority</div>
+        <div class="item">Black Blazer</div>
+        <div class="reason">Elevates every outfit instantly — your power base</div>
+      </div>
+      <div class="invest-card">
+        <div class="priority priority-high">🔴 High Priority</div>
+        <div class="item">True Red Piece</div>
+        <div class="reason">Dress, top, or trousers — your signature color</div>
+      </div>
+      <div class="invest-card">
+        <div class="priority priority-high">🔴 High Priority</div>
+        <div class="item">Bright White Basics</div>
+        <div class="reason">Tee, shirt, or tank — your best neutral top</div>
+      </div>
+      <div class="invest-card">
+        <div class="priority priority-med">🟡 Medium Priority</div>
+        <div class="item">Fuchsia Statement</div>
+        <div class="reason">One standout piece — dress or top</div>
+      </div>
+      <div class="invest-card">
+        <div class="priority priority-med">🟡 Medium Priority</div>
+        <div class="item">Gold Jewellery Set</div>
+        <div class="reason">Bright finish necklace + earrings combo</div>
+      </div>
+      <div class="invest-card">
+        <div class="priority priority-med">🟡 Medium Priority</div>
+        <div class="item">Cobalt or Emerald Bag</div>
+        <div class="reason">A jewel-toned bag elevates any look</div>
+      </div>
+      <div class="invest-card">
+        <div class="priority priority-low">⚪ Save On</div>
+        <div class="item">Trendy Prints</div>
+        <div class="reason">Buy affordable in your season colors</div>
+      </div>
+      <div class="invest-card">
+        <div class="priority priority-low">⚪ Save On</div>
+        <div class="item">Casual Basics</div>
+        <div class="reason">Denim, simple tops — budget-friendly fine</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- SECTION 10: Q&A -->
+<!-- ══════════════════════════════════════ -->
+<section id="qa">
+  <div class="container">
+    <p class="section-eyebrow">10 — Q&A</p>
+    <h2 class="section-title">Your Questions<br>Answered</h2>
+
+    <div class="qa-list">
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          Can I wear colors from both seasons freely? <span class="arrow">▼</span>
+        </div>
+        <div class="qa-a">Absolutely yes — and that's the beauty of being a Bright type. You're not locked into one season. The key is to use each season's energy intentionally: reach for Bright Winter when you want to feel powerful, polished, and elevated; reach for Bright Spring when you want to feel radiant, fun, and summery. You can even mix them — a cobalt (Winter) top with coral (Spring) accessories can work beautifully as long as both colors are vivid and clear.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          What if a color looks good but isn't in my palette? <span class="arrow">▼</span>
+        </div>
+        <div class="qa-a">Trust the mirror first, always. Color analysis is a framework, not a prison. If you're wearing something and your skin glows, your eyes pop, and you look healthy and vibrant — that color works for you. The guide's purpose is to help you shop smarter and skip the colors that consistently fall flat. But you are the final authority. If in doubt, test in natural light and compare: does your face look brighter with the color near it, or without it?</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          Gold or silver — which is really mine? <span class="arrow">▼</span>
+        </div>
+        <div class="qa-a">You suit both, but with a nuance. Silver, white gold, and platinum are classic Bright Winter metals and always safe. For gold, the key is the finish and brightness: shiny, high-polished bright yellow gold (think 18k, Italian gold) works beautifully because the luminosity compensates for the warmth. What you want to avoid is matte gold, antique gold, or rose gold — these are too warm and earthy. Think "bright and shiny" over "warm and muted" for gold.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          What about prints and patterns — any rules? <span class="arrow">▼</span>
+        </div>
+        <div class="qa-a">Yes! Since you're a high-contrast type, prints should also have high contrast. Vivid tropical prints with multiple bright colors on a dark or white ground are perfect for you (Spring energy). Bold geometric prints in black and white or jewel tones work brilliantly (Winter energy). Avoid: dusty florals, muted watercolor prints, earthy African prints in rust/orange/olive, and anything with a faded vintage effect. Your prints should look vivid and alive, never washed out.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          How do I shop with my color season in mind? <span class="arrow">▼</span>
+        </div>
+        <div class="qa-a">Start by deciding which items are near your face (tops, scarves, jackets) and which aren't (trousers, shoes, bags). Items near your face are the most important to get right — these are where your palette matters most. For bottoms and shoes, you have more flexibility since they're farther from your skin. Before buying anything, hold it near your face in natural light and check: does your skin look glowy and even, or does it look ashy or washed out? That test rarely lies.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          What about dark, moody, all-black outfits? <span class="arrow">▼</span>
+        </div>
+        <div class="qa-a">All-black is one of your best looks — it's a Bright Winter signature. Your high contrast coloring means black is never too harsh or heavy on you. The key is to keep it elevated: clean cuts, good fabrics, interesting texture. Add a pop of color via accessories (a red lip, gold earrings, cobalt bag) to stop it from being flat. What you want to avoid is all-grey or all-charcoal — muted dark tones without the contrast of black don't serve you as well.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          Can I wear pastels at all? <span class="arrow">▼</span>
+        </div>
+        <div class="qa-a">Traditional soft pastels (dusty rose, powder blue, lavender grey) are generally not your friend — they're too muted and washed out for your intensity. However, icy pastels — the very clear, almost neon-light versions — can work in a Bright Winter context. Think ice blue (almost white with a blue tint), icy pink, or pale mint that looks luminescent rather than chalky. Even then, use them sparingly and in small doses, not as your main color. Spring pastels like the soft peachy ones? Skip entirely.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">
+          Does my color season apply to my home and interior decor too? <span class="arrow">▼</span>
+        </div>
+        <div class="qa-a">It can! Many people extend their season palette to their living spaces and find it creates environments that feel naturally aligned with them. For a Bright Winter/Spring home, think: crisp white walls, black or deep navy accents, jewel-toned cushions and art, gold or silver fixtures, and vivid botanical prints. Avoid: beige/greige heavy interiors, dusty terracotta, or muted earthy palettes — they might be trendy but they'll feel wrong for your energy.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANTRA -->
+<div class="mantra-wrap">
+  <blockquote>
+    "When your colors are right,<br>
+    your face is the <strong>statement</strong>.<br>
+    <em>Everything else just follows.</em>"
+  </blockquote>
+</div>
+
+<!-- BOTTOM PALETTE -->
+<div class="palette-bar" style="height:6px">
+  <div style="background:#0B1840"></div>
+  <div style="background:#1535B0"></div>
+  <div style="background:#0030CC"></div>
+  <div style="background:#006B45"></div>
+  <div style="background:#E0006A"></div>
+  <div style="background:#CC001A"></div>
+  <div style="background:#FF5733"></div>
+  <div style="background:#FF4D8F"></div>
+  <div style="background:#00C2C7"></div>
+  <div style="background:#F5F3FF"></div>
+</div>
+
+<footer>
+  <p>My Personal Style Bible · Bright Winter × Bright Spring · Made with 💜</p>
+</footer>
+
+<script>
+function toggleQA(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.qa-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+
+</body>
+</html>
